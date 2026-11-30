@@ -153,6 +153,8 @@ void CComboWnd::Init(CComboUI* pOwner)
 
     // Position the popup window in absolute space
     SIZE szDrop = m_pOwner->GetDropBoxSize();
+    szDrop.cx = m_pOwner->GetManager()->ScaleDpi(szDrop.cx);
+    szDrop.cy = m_pOwner->GetManager()->ScaleDpi(szDrop.cy);
     RECT rcOwner = pOwner->GetPos();
     RECT rc = rcOwner;
     rc.top = rc.bottom;		// 父窗口left、bottom位置作为弹出窗口起点

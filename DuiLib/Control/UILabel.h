@@ -84,7 +84,7 @@ namespace DuiLib
 #endif
 	
 	protected:
-		void UpdateAutoWidth();
+		virtual void UpdateAutoWidth();
 		bool m_bAutoWidth;
 		LPWSTR  m_pWideText;
 		DWORD	m_dwTextColor;

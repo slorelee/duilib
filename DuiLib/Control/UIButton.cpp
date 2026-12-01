@@ -370,6 +370,18 @@ namespace DuiLib
 		return CControlUI::EstimateSize(szAvailable);
 	}
 
+	void CButtonUI::UpdateAutoWidth()
+	{
+		if( !m_pManager || !m_pManager->GetPaintDC() ) return;
+		CLabelUI::UpdateAutoWidth();
+
+		int horizontalPadding = m_pManager->ScaleDpi(8);
+		int width = GetScaledWidth() + horizontalPadding * 2;
+		width = MAX(width, GetScaledMinWidth());
+		width = MIN(width, GetScaledMaxWidth());
+		SetScaledWidth(MAX(1, width));
+	}
+
 	void CButtonUI::SetAttribute(LPCTSTR pstrName, LPCTSTR pstrValue)
 	{
 		if( _tcscmp(pstrName, _T("normalimage")) == 0 ) SetNormalImage(pstrValue);

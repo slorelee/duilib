@@ -35,7 +35,7 @@ namespace DuiLib
 		LPCTSTR GetHotForeImage();
 		void SetHotForeImage(LPCTSTR pStrImage);
 
-		// ¶ÔÓ¦°´Å¥µÄ5¸ö×´Ì¬Í¼
+		// ï¿½ï¿½Ó¦ï¿½ï¿½Å¥ï¿½ï¿½5ï¿½ï¿½×´Ì¬Í¼
 		void SetFiveStatusImage(LPCTSTR pStrImage);
 		void SetFadeAlphaDelta(BYTE uDelta);
 		BYTE GetFadeAlphaDelta();
@@ -55,6 +55,8 @@ namespace DuiLib
 		void PaintStatusImage(HDC hDC);
 
 	protected:
+		virtual void UpdateAutoWidth();
+
 		enum
 		{ 
 			FADE_TIMERID = 11,

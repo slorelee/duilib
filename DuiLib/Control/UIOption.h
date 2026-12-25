@@ -24,6 +24,7 @@ namespace DuiLib
 
 		LPCTSTR GetSelectedHotImage();
 		void SetSelectedHotImage(LPCTSTR pStrImage);
+		void SetDisabledSelectedImage(LPCTSTR pStrImage);
 
 		void SetSelectedTextColor(DWORD dwTextColor);
 		DWORD GetSelectedTextColor();
@@ -55,6 +56,7 @@ namespace DuiLib
 
 		TDrawInfo		m_diSelected;
 		TDrawInfo		m_diSelectedHot;
+		TDrawInfo		m_diDisabledSelected;
 		TDrawInfo		m_diFore;
 	};
 

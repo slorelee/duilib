@@ -135,6 +135,14 @@ namespace DuiLib
 		Invalidate();
 	}
 
+	void COptionUI::SetDisabledSelectedImage(LPCTSTR pStrImage)
+	{
+		if( m_diDisabledSelected.sDrawString == pStrImage && m_diDisabledSelected.pImageInfo != NULL ) return;
+		m_diDisabledSelected.Clear();
+		m_diDisabledSelected.sDrawString = pStrImage;
+		Invalidate();
+	}
+
 	void COptionUI::SetSelectedTextColor(DWORD dwTextColor)
 	{
 		m_dwSelectedTextColor = dwTextColor;
@@ -186,6 +194,7 @@ namespace DuiLib
 		else if( _tcscmp(pstrName, _T("selected")) == 0 ) Selected(_tcscmp(pstrValue, _T("true")) == 0);
 		else if( _tcscmp(pstrName, _T("selectedimage")) == 0 ) SetSelectedImage(pstrValue);
 		else if( _tcscmp(pstrName, _T("selectedhotimage")) == 0 ) SetSelectedHotImage(pstrValue);
+		else if( _tcscmp(pstrName, _T("disabledselectedimage")) == 0 ) SetDisabledSelectedImage(pstrValue);
 		else if( _tcscmp(pstrName, _T("foreimage")) == 0 ) SetForeImage(pstrValue);
 		else if( _tcscmp(pstrName, _T("selectedbkcolor")) == 0 ) {
 			if( *pstrValue == _T('#')) pstrValue = ::CharNext(pstrValue);
@@ -203,6 +212,7 @@ namespace DuiLib
 	void COptionUI::PaintStatusImage(HDC hDC)
 	{
 		if( (m_uButtonState & UISTATE_SELECTED) != 0 ) {
+			if( !IsEnabled() && DrawImage(hDC, m_diDisabledSelected) ) goto Label_ForeImage;
 			if ((m_uButtonState & UISTATE_HOT) != 0)
 			{
 				if (DrawImage(hDC, m_diSelectedHot)) goto Label_ForeImage;

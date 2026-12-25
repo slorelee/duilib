@@ -1196,6 +1196,7 @@ bool CRenderEngine::DrawImage(HDC hDC, CPaintManagerUI* pManager, const RECT& rc
 
 		CDuiString sItem;
 		CDuiString sValue;
+		CDuiString sCornerDest;
 		LPTSTR pstr = NULL;
 		LPCTSTR pstrImage = drawInfo.sDrawString.GetData();
 		while( *pstrImage != _T('\0') ) {
@@ -1265,6 +1266,9 @@ bool CRenderEngine::DrawImage(HDC hDC, CPaintManagerUI* pManager, const RECT& rc
 					drawInfo.rcScale9Dest.right = pManager->ScaleDpi(drawInfo.rcScale9.right);
 					drawInfo.rcScale9Dest.bottom = pManager->ScaleDpi(drawInfo.rcScale9.bottom);
 				}
+				else if( sItem == _T("cornerdest") ) {
+					sCornerDest = sValue;
+				}
 				else if( sItem == _T("mask") ) {
 					if( sValue[0] == _T('#')) dwMask = _tcstoul(sValue.GetData() + 1, &pstr, 16);
 					else dwMask = _tcstoul(sValue.GetData(), &pstr, 16);
@@ -1289,6 +1293,21 @@ bool CRenderEngine::DrawImage(HDC hDC, CPaintManagerUI* pManager, const RECT& rc
 				}
 			}
 			if( *pstrImage++ != _T(' ') ) break;
+		}
+		if( sCornerDest == _T("auto") ) {
+			drawInfo.rcScale9 = drawInfo.rcScale9Dest;
+		}
+		else if( !sCornerDest.IsEmpty() ) {
+			RECT rcCornerDest = { 0 };
+			TCHAR extra = 0;
+			if( _stscanf_s(sCornerDest.GetData(), _T("%ld,%ld,%ld,%ld%c"),
+				&rcCornerDest.left, &rcCornerDest.top, &rcCornerDest.right, &rcCornerDest.bottom, &extra, 1) == 4 &&
+				rcCornerDest.left >= 0 && rcCornerDest.top >= 0 && rcCornerDest.right >= 0 && rcCornerDest.bottom >= 0 ) {
+				drawInfo.rcScale9Dest.left = pManager->ScaleDpi(rcCornerDest.left);
+				drawInfo.rcScale9Dest.top = pManager->ScaleDpi(rcCornerDest.top);
+				drawInfo.rcScale9Dest.right = pManager->ScaleDpi(rcCornerDest.right);
+				drawInfo.rcScale9Dest.bottom = pManager->ScaleDpi(rcCornerDest.bottom);
+			}
 		}
 		drawInfo.sImageName = sImageName;
 
